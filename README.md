@@ -29,14 +29,6 @@ The project analyzes text statements to classify mental health status using thre
     └── SVM/                     # SVM model artifacts (model + vectorizer)
 ```
 
-## Dataset
-
-This project uses the **"Sentiment Analysis for Mental Health"** dataset from Kaggle, created by [suchintikasarkar](https://www.kaggle.com/datasets/suchintikasarkar/sentiment-analysis-for-mental-health).
-
-### Dataset Overview
-- **Size**: 51,074 instances (30MB CSV file)
-- **Source**: Kaggle - A comprehensive, curated collection of mental health statements
-- **URL**: https://www.kaggle.com/datasets/suchintikasarkar/sentiment-analysis-for-mental-health
 
 ### Dataset Structure
 The CSV file (`data.csv`) contains the following columns:
@@ -289,14 +281,6 @@ As highlighted in the project research, deploying such models raises significant
 - Comprehensive logging and evaluation metrics are provided for model comparison
 - For production use, consider additional validation with domain experts
 - Regular model retraining recommended as language patterns evolve
-
-## Data Citation
-
-**Dataset**: Sentiment Analysis for Mental Health  
-**Author**: suchintikasarkar  
-**Source**: Kaggle  
-**URL**: https://www.kaggle.com/datasets/suchintikasarkar/sentiment-analysis-for-mental-health  
-**License**: Please refer to the Kaggle dataset page for licensing information
 
 ## Acknowledgments
 
