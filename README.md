@@ -115,57 +115,6 @@ unzip sentiment-analysis-for-mental-health.zip
 
 ## Usage
 
-### Training Individual Models
-
-1. **Train BERT model:**
-   ```bash
-   python bert.py
-   ```
-   - Training time: 2 epochs (depends on hardware)
-   - GPU recommended for faster training
-
-2. **Train LSTM model:**
-   ```bash
-   python lstm.py
-   ```
-   - Training time: 20 epochs
-   - Validates after each epoch
-   - Custom vocabulary building included
-
-3. **Train SVM model:**
-   ```bash
-   python svm.py
-   ```
-   - Fastest training time
-   - Uses TF-IDF feature extraction
-   - Good baseline for comparison
-
-### Model Evaluation
-
-Run the evaluation script to get detailed metrics:
-```bash
-python evaluate.py
-```
-
-This script calculates:
-- Per-class metrics (Precision, Recall, F1-score, Sensitivity, Specificity)
-- Overall metrics (Accuracy, Cohen's Kappa, Macro/Micro/Weighted F1-scores)
-- Confusion matrix analysis
-
-The evaluation script automatically reads all prediction files from the `preds/` directory.
-
-## Output Files
-
-### Prediction Files (`preds/` directory)
-Each model generates validation predictions in the `preds/` folder:
-- `preds/val_predictions_bert.csv`: BERT model predictions
-- `preds/val_predictions_lstm.csv`: LSTM model predictions  
-- `preds/val_predictions_svm.csv`: SVM model predictions
-
-Each CSV contains:
-- `true_label`: Actual encoded labels (numerical, see below)  
-- `predicted_label`: Model predictions (numerical, see below)
-
 ### Mental Health Numerical Categories
 
 The dataset includes 7 mental health categories. All models use consistent label encoding:
@@ -195,6 +144,8 @@ Trained models are saved in organized subdirectories:
 
 | Model | Accuracy | F1 Macro | F1 Weighted | Cohen's Kappa |
 |-------|----------|----------|-------------|---------------|
+| **BERT+BiLSTM** | **86.1%** | **0.8412** | **0.8628** | **0.8217** |
+| **BERT+SVM** | **85.2%** | **0.8294** | **0.8510** | **0.8064** |
 | **BERT** | **83.6%** | **0.8106** | **0.8367** | **0.7871** |
 | **SVM** | 77.07% | 0.7228 | 0.7673 | 0.6992 |
 | **LSTM** | 74.89% | 0.663 | 0.7477 | 0.6727 |
@@ -205,16 +156,15 @@ Trained models are saved in organized subdirectories:
 
 ### Class-wise Recall Performance
 
-| Mental Health Category | BERT | SVM | LSTM | XGBoost* | Decision Tree* |
-|------------------------|------|-----|------|----------|----------------|
-| **Depression** | 0.762 | 0.711 | 0.694 | 0.669 | 0.566 |
-| **Anxiety** | **0.859** | 0.784 | 0.751 | 0.630 | 0.510 |
-| **Bipolar Disorder** | 0.794 | 0.723 | 0.686 | 0.709 | 0.519 |
-| **Normal** | **0.962** | 0.955 | 0.917 | 0.916 | 0.874 |
-| **Suicidal Thoughts** | 0.731 | 0.658 | 0.691 | 0.615 | 0.485 |
-| **Stress** | 0.747 | 0.501 | 0.464 | 0.356 | 0.397 |
-| **Personality Disorder** | 0.684 | 0.658 | 0.400 | 0.548 | 0.451 |
-
+| Mental Health Category | BERT+BiLSTM | BERT+SVM | BERT | SVM | LSTM | XGBoost* | Decision Tree* |
+|------------------------|-------------|----------|------|-----|------|----------|----------------|
+| **Depression** | 0.804 | 0.781 | 0.762 | 0.711 | 0.694 | 0.669 | 0.566 |
+| **Anxiety** | 0.889 | 0.871 | 0.859 | 0.784 | 0.751 | 0.630 | 0.510 |
+| **Bipolar Disorder** | 0.831 | 0.812 | 0.794 | 0.723 | 0.686 | 0.709 | 0.519 |
+| **Normal** | 0.971 | 0.965 | 0.962 | 0.955 | 0.917 | 0.916 | 0.874 |
+| **Suicidal Thoughts** | 0.781 | 0.752 | 0.731 | 0.658 | 0.691 | 0.615 | 0.485 |
+| **Stress** | 0.809 | 0.776 | 0.747 | 0.501 | 0.464 | 0.356 | 0.397 |
+| **Personality Disorder** | 0.742 | 0.703 | 0.684 | 0.658 | 0.400 | 0.548 | 0.451 |
 ### Key Findings
 
 - **BERT** achieved the highest overall performance with 83.6% accuracy and demonstrated superior contextual sensitivity to informal linguistic artifacts
